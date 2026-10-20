@@ -752,6 +752,9 @@ class AdminController extends Controller
      */
     public function storeCoupon(Request $request)
     {
+
+
+        
         $request->validate([
             'code'           => 'required|string|unique:coupons,code',
             'title'          => 'required|string',
