@@ -5,35 +5,49 @@
 @section('content')
 
 @php
-// Dynamic filters: new Category/Fabric/Occasion typed by admin appears automatically
-$catNames = \App\Models\Category::orderBy('name')->pluck('name')->toArray();
-$prodCats = \App\Models\Product::select('category')->distinct()->pluck('category')->toArray();
-$categories = array_values(array_unique(array_merge($catNames, array_filter($prodCats))));
-if (empty($categories)) $categories = ['Designer Kurtis','Cotton Kurtis','Chikankari Kurtis','Straight Kurtis','Anarkali Suits','Banarasi Sarees','Silk Sarees','Organza Sarees','Linen Sarees','Cotton Sarees','Co-Ord Sets','Boutique Dresses','Ethnic Dresses'];
-$fabrics = array_values(array_unique(array_filter(\App\Models\Product::select('fabric')->distinct()->pluck('fabric')->toArray())));
-if (empty($fabrics)) $fabrics = ['Pure Silk','Chikankari Cotton','Mulmul Cotton','Organza','Banarasi Brocade','Organic Linen'];
-$occasions = array_values(array_unique(array_filter(\App\Models\Product::select('occasion')->distinct()->pluck('occasion')->toArray())));
-if (empty($occasions)) $occasions = ['Wedding Collection','Festive Wear','Office Wear','Casual Wear','Party Wear'];
-$sizes      = ['XS','S','M','L','XL','XXL','Free Size'];
+$categories = [];
+$fabrics = [];
+$occasions = [];
+$dbProducts = collect();
 
-// Live DB catalog (was hardcoded est-001..est-012, so admin-created products never appeared in search)
-$dbProducts = \App\Models\Product::orderBy('id')->get();
-$allProducts = $dbProducts->map(function($p) {
-  $colors = is_array($p->colors) ? $p->colors : [];
-  $colors = array_map(function($c) {
-    if (is_array($c) && isset($c['name'])) return ['name'=>$c['name'],'hex'=>$c['hex'] ?? '#C87D87'];
-    $n = is_string($c) ? $c : 'Standard';
-    return ['name'=>$n,'hex'=>'#C87D87'];
-  }, $colors);
-  return [
-    'id'=>$p->est_id, 'name'=>$p->name, 'category'=>$p->category, 'fabric'=>$p->fabric,
-    'occasion'=>$p->occasion, 'price'=>(float)$p->price, 'oldPrice'=>(float)($p->old_price ?? $p->price),
-    'discount'=>(int)($p->discount ?? 0), 'rating'=>(float)($p->rating ?? 5), 'reviewCount'=>(int)($p->review_count ?? 0),
-    'isNewArrival'=>(bool)$p->is_new_arrival, 'isBestSeller'=>(bool)$p->is_best_seller,
-    'colors'=>$colors, 'sizes'=>is_array($p->sizes) ? $p->sizes : [],
-    'images'=>is_array($p->images) && count($p->images) ? array_values($p->images) : ['/images/hero/hero-main.jpg'],
-  ];
-})->toArray();
+try {
+    // Dynamic filters: new Category/Fabric/Occasion typed by admin appears automatically
+    $catNames = \App\Models\Category::orderBy('name')->pluck('name')->toArray();
+    $prodCats = \App\Models\Product::select('category')->distinct()->pluck('category')->toArray();
+    $categories = array_values(array_unique(array_merge($catNames, array_filter($prodCats))));
+    $fabrics = array_values(array_unique(array_filter(\App\Models\Product::select('fabric')->distinct()->pluck('fabric')->toArray())));
+    $occasions = array_values(array_unique(array_filter(\App\Models\Product::select('occasion')->distinct()->pluck('occasion')->toArray())));
+    $dbProducts = \App\Models\Product::orderBy('id')->get();
+} catch (\Throwable $e) {
+    $dbProducts = collect();
+}
+
+if (empty($categories)) $categories = ['Designer Kurtis','Cotton Kurtis','Chikankari Kurtis','Straight Kurtis','Anarkali Suits','Banarasi Sarees','Silk Sarees','Organza Sarees','Linen Sarees','Cotton Sarees','Co-Ord Sets','Boutique Dresses','Ethnic Dresses'];
+if (empty($fabrics)) $fabrics = ['Pure Silk','Chikankari Cotton','Mulmul Cotton','Organza','Banarasi Brocade','Organic Linen'];
+if (empty($occasions)) $occasions = ['Wedding Collection','Festive Wear','Office Wear','Casual Wear','Party Wear'];
+$sizes = ['XS','S','M','L','XL','XXL','Free Size'];
+
+// Use live DB catalog when connected, or fall back to DemoCatalog for UI preview
+if ($dbProducts->isNotEmpty()) {
+    $allProducts = $dbProducts->map(function($p) {
+      $colors = is_array($p->colors) ? $p->colors : [];
+      $colors = array_map(function($c) {
+        if (is_array($c) && isset($c['name'])) return ['name'=>$c['name'],'hex'=>$c['hex'] ?? '#C87D87'];
+        $n = is_string($c) ? $c : 'Standard';
+        return ['name'=>$n,'hex'=>'#C87D87'];
+      }, $colors);
+      return [
+        'id'=>$p->est_id, 'name'=>$p->name, 'category'=>$p->category, 'fabric'=>$p->fabric,
+        'occasion'=>$p->occasion, 'price'=>(float)$p->price, 'oldPrice'=>(float)($p->old_price ?? $p->price),
+        'discount'=>(int)($p->discount ?? 0), 'rating'=>(float)($p->rating ?? 5), 'reviewCount'=>(int)($p->review_count ?? 0),
+        'isNewArrival'=>(bool)$p->is_new_arrival, 'isBestSeller'=>(bool)$p->is_best_seller,
+        'colors'=>$colors, 'sizes'=>is_array($p->sizes) ? $p->sizes : [],
+        'images'=>is_array($p->images) && count($p->images) ? array_values($p->images) : ['/images/hero/hero-main.jpg'],
+      ];
+    })->toArray();
+} else {
+    $allProducts = \App\Support\DemoCatalog::products()->values()->toArray();
+}
 @endphp
 
 {{-- Pass products JSON to Alpine --}}

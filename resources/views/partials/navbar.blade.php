@@ -9,12 +9,18 @@
     @if(!request()->is('estilo-hq-console*'))
     {{-- Pull live announced coupons and announcements from DB --}}
     @php
-        $activeAnnouncements = \App\Models\Announcement::active()->get();
-        $tickerAnnouncements = $activeAnnouncements->where('show_in_ticker', true);
-        $tickerCoupons = \App\Models\Coupon::where('is_announced', true)
-            ->where('is_active', true)
-            ->where(function($q) { $q->whereNull('valid_until')->orWhere('valid_until', '>=', now()); })
-            ->get();
+        try {
+            $activeAnnouncements = \App\Models\Announcement::active()->get();
+            $tickerAnnouncements = $activeAnnouncements->where('show_in_ticker', true);
+            $tickerCoupons = \App\Models\Coupon::where('is_announced', true)
+                ->where('is_active', true)
+                ->where(function($q) { $q->whereNull('valid_until')->orWhere('valid_until', '>=', now()); })
+                ->get();
+        } catch (\Throwable $e) {
+            $activeAnnouncements = collect();
+            $tickerAnnouncements = collect();
+            $tickerCoupons = collect();
+        }
     @endphp
 
     <!-- 1. Continuous Right-to-Left Announcement Ticker (Customer pages only) -->

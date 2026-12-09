@@ -1,32 +1,19 @@
 @extends('layouts.app')
 
 @php
-$productsData = [
-  [
-    'id' => 'est-001', 'name' => 'Gulzar Handcrafted Chikankari Anarkali Set', 'category' => 'Chikankari Kurtis', 'mainCategory' => 'Kurtis', 'fabric' => 'Chikankari Cotton', 'occasion' => 'Festive Wear', 'price' => 1899, 'oldPrice' => 2599, 'discount' => 27, 'rating' => 4.9, 'reviewCount' => 42, 'isNewArrival' => true, 'sku' => 'EST-GUL-001', 'colors' => [ ['name' => 'Antique Rose', 'hex' => '#C87D87'], ['name' => 'Bisque', 'hex' => '#E5BCA9'], ['name' => 'Pure Ivory', 'hex' => '#FFF9F5'] ], 'sizes' => ['XS', 'S', 'M', 'L', 'XL', 'XXL'], 'description' => 'Imbued with royal Nawabi elegance, our Gulzar Anarkali Set is meticulously hand-embroidered by artisan women in Lucknow.', 'details' => ['Fabric: 100% Breathable Cotton Mulmul', 'Work: Handcrafted Lucknowi Chikankari & Mukaish Sequins', 'Includes: Anarkali Kurta, Churidar & Chiffon Dupatta'], 'care' => 'Dry Clean Only. Cool Iron on reverse side.', 'images' => ['/storage/products/est-001-chikankari-anarkali.jpg', '/storage/products/est-006-silk-anarkali.jpg']
-  ],
-  [
-    'id' => 'est-002', 'name' => 'Varanasi Royal Zari Banarasi Silk Saree', 'category' => 'Banarasi Sarees', 'mainCategory' => 'Sarees', 'fabric' => 'Banarasi Brocade', 'occasion' => 'Wedding Collection', 'price' => 2499, 'oldPrice' => 3499, 'discount' => 29, 'rating' => 5.0, 'reviewCount' => 38, 'isNewArrival' => true, 'sku' => 'EST-BAN-002', 'colors' => [ ['name' => 'Blush Pink', 'hex' => '#F0C4CB'], ['name' => 'Royal Emerald', 'hex' => '#6B7556'], ['name' => 'Crimson Red', 'hex' => '#A25964'] ], 'sizes' => ['Free Size'], 'description' => 'A masterpiece from the heritage looms of Varanasi. Handwoven in pure Katan silk with gold electro-plated Kadwa weaves.', 'details' => ['Saree Fabric: Pure Katan Silk', 'Blouse Piece: Included (Unstitched 80cm Brocade)', 'Weave: Kadwa Handloom Zari Weave'], 'care' => 'Dry Clean Only. Preserve wrapped in pure cotton muslin cloth.', 'images' => ['/storage/products/est-002-banarasi-saree.jpg', '/storage/products/est-012-kanjivaram-saree.jpg']
-  ],
-  [
-    'id' => 'est-003', 'name' => 'Noor Hand-Painted Floral Organza Saree', 'category' => 'Organza Sarees', 'mainCategory' => 'Sarees', 'fabric' => 'Organza', 'occasion' => 'Party Wear', 'price' => 1699, 'oldPrice' => 2299, 'discount' => 26, 'rating' => 4.8, 'reviewCount' => 29, 'isNewArrival' => true, 'sku' => 'EST-ORG-003', 'colors' => [ ['name' => 'Champagne Gold', 'hex' => '#FBEAD6'], ['name' => 'Rose Blush', 'hex' => '#F0C4CB'] ], 'sizes' => ['Free Size'], 'description' => 'Ethereal and whisper-light. Hand-painted botanical motifs gracefully flow across pure sheer organza fabric.', 'details' => ['Fabric: 100% Sheer Mulberry Organza Silk', 'Work: Artisan Hand-painting & Scalloped Gota Edge'], 'care' => 'Dry Clean Only.', 'images' => ['/storage/products/est-003-organza-saree.jpg', '/storage/products/est-002-banarasi-saree.jpg']
-  ],
-  [
-    'id' => 'est-004', 'name' => 'Raysha Silk Blend Printed Peplum Co-Ord Set', 'category' => 'Co-Ord Sets', 'mainCategory' => 'Co-Ord Sets', 'fabric' => 'Pure Silk', 'occasion' => 'Casual Wear', 'price' => 1499, 'oldPrice' => 1999, 'discount' => 25, 'rating' => 4.7, 'reviewCount' => 31, 'isNewArrival' => false, 'sku' => 'EST-COO-004', 'colors' => [ ['name' => 'Dried Thyme Green', 'hex' => '#6B7556'], ['name' => 'Bisque Sand', 'hex' => '#E5BCA9'] ], 'sizes' => ['S', 'M', 'L', 'XL'], 'description' => 'Designed for the modern woman who craves statement elegance.', 'details' => ['Fabric: Premium Soft Art Silk Blend', 'Set Includes: Peplum Tunic Top & Straight Fit Pants'], 'care' => 'Gentle Hand Wash or Dry Clean.', 'images' => ['/storage/products/est-004-coord-set.jpg']
-  ],
-  [
-    'id' => 'est-005', 'name' => 'Aarya Hand Block Printed Cotton Straight Kurti', 'category' => 'Cotton Kurtis', 'mainCategory' => 'Kurtis', 'fabric' => 'Mulmul Cotton', 'occasion' => 'Office Wear', 'price' => 1099, 'oldPrice' => 1499, 'discount' => 27, 'rating' => 4.9, 'reviewCount' => 54, 'isNewArrival' => true, 'sku' => 'EST-AAR-005', 'colors' => [ ['name' => 'Sage Thyme', 'hex' => '#6B7556'], ['name' => 'Dusty Rose', 'hex' => '#C87D87'] ], 'sizes' => ['S', 'M', 'L', 'XL', 'XXL'], 'description' => 'Classic hand block printed cotton kurti perfect for work and daily comfort.', 'details' => ['Fabric: 100% Breathable Mulmul Cotton', 'Work: Bagru Hand Block Print'], 'care' => 'Machine Wash Cold.', 'images' => ['/storage/products/est-005-cotton-kurti.jpg']
-  ],
-  [
-    'id' => 'est-006', 'name' => 'Sultana Royal Zardozi Embroidered Silk Anarkali', 'category' => 'Anarkali Suits', 'mainCategory' => 'Kurtis', 'fabric' => 'Pure Silk', 'occasion' => 'Wedding Collection', 'price' => 2399, 'oldPrice' => 3299, 'discount' => 27, 'rating' => 5.0, 'reviewCount' => 19, 'isNewArrival' => true, 'sku' => 'EST-SUL-006', 'colors' => [ ['name' => 'Antique Crimson', 'hex' => '#A25964'] ], 'sizes' => ['S', 'M', 'L', 'XL'], 'description' => 'Opulent royal zardozi embroidery on pure silk for grand celebrations.', 'details' => ['Fabric: Raw Silk', 'Work: Zardozi & Mukaish Work'], 'care' => 'Dry Clean Only.', 'images' => ['/storage/products/est-006-silk-anarkali.jpg']
-  ]
-];
+$productsData = \App\Support\DemoCatalog::products()->toArray();
 
-$dbProduct = \App\Models\Product::where('est_id', $id)->orWhere('id', $id)->first();
+$dbProduct = null;
 $referralCode = session('referral_code') ?? request('ref');
 $associate = null;
-if ($referralCode) {
-    $associate = \App\Models\User::where('referral_code', strtoupper($referralCode))->first();
+
+try {
+    $dbProduct = \App\Models\Product::where('est_id', $id)->orWhere('id', $id)->first();
+    if ($referralCode) {
+        $associate = \App\Models\User::where('referral_code', strtoupper($referralCode))->first();
+    }
+} catch (\Throwable $e) {
+    $dbProduct = null;
 }
 
 if ($dbProduct) {
@@ -55,7 +42,7 @@ if ($dbProduct) {
         'description'  => $dbProduct->description,
         'details'      => is_array($dbProduct->details) ? $dbProduct->details : ['Craft: Handloom Artisanal', 'Origin: Lucknow / Varanasi'],
         'care'         => $dbProduct->care ?? 'Dry Clean Only.',
-        'images'       => is_array($dbProduct->images) ? $dbProduct->images : ['/storage/hero/hero-main.jpg'],
+        'images'       => is_array($dbProduct->images) ? $dbProduct->images : ['/images/hero/hero-main.jpg'],
         'isReferral'   => !empty($referralCode),
         'referralCode' => $referralCode,
         'associateName'=> $associate ? $associate->name : null,
@@ -73,11 +60,16 @@ if ($dbProduct) {
     ]);
 }
 
-$relatedProducts = \App\Models\Product::where('id', '!=', optional($dbProduct)->id)
-    ->where(function($q) use ($product) { $q->where('main_category', $product['mainCategory'] ?? '')->orWhere('category', $product['category'] ?? ''); })
-    ->orderBy('created_at','desc')->take(4)->get()->map(function($p) {
-      return ['id'=>$p->est_id,'name'=>$p->name,'mainCategory'=>$p->main_category,'price'=>(float)$p->price,'images'=>is_array($p->images)?array_values($p->images):['/storage/hero/hero-main.jpg']];
-    });
+$relatedProducts = collect();
+try {
+    $relatedProducts = \App\Models\Product::where('id', '!=', optional($dbProduct)->id)
+        ->where(function($q) use ($product) { $q->where('main_category', $product['mainCategory'] ?? '')->orWhere('category', $product['category'] ?? ''); })
+        ->orderBy('created_at','desc')->take(4)->get()->map(function($p) {
+          return ['id'=>$p->est_id,'name'=>$p->name,'mainCategory'=>$p->main_category,'price'=>(float)$p->price,'images'=>is_array($p->images)?array_values($p->images):['/images/hero/hero-main.jpg']];
+        });
+} catch (\Throwable $e) {
+    $relatedProducts = collect();
+}
 if ($relatedProducts->isEmpty()) {
 $relatedProducts = collect($productsData)->filter(function ($p) use ($product) {
     return $p['id'] !== $product['id'] && ($p['mainCategory'] ?? '') === ($product['mainCategory'] ?? '');
